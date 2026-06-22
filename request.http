@@ -1,0 +1,51 @@
+@baseUrl = http://localhost:5110
+@token = techhive-demo-token
+
+### Get all users
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Add a user
+POST {{baseUrl}}/users/add
+Content-Type: application/json
+Authorization: Bearer {{token}}
+Accept: application/json
+
+{
+  "id": 4,
+  "name": "Alice Johnson",
+  "email": "alice.johnson@example.com"
+}
+
+### Update a user
+PUT {{baseUrl}}/users/update?id=2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+Accept: application/json
+
+{
+  "id": 2,
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com"
+}
+
+### Delete a user
+DELETE {{baseUrl}}/users/delete?id=3
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Invalid token
+GET {{baseUrl}}/users
+Authorization: Bearer invalid-token
+Accept: application/json
+
+### Missing token
+GET {{baseUrl}}/users
+Accept: application/json
+
+### Trigger error middleware
+GET {{baseUrl}}/users/error
+Authorization: Bearer {{token}}
+Accept: application/json
+
